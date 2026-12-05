@@ -8,8 +8,12 @@ mandatory-canary workflow. Follow the numbered panels in **Campaigns** using
 account designation, manual freeze or launch-lock task is required. Earlier
 instructions below are historical evidence and must not drive this trial.
 
-Open the console at http://127.0.0.1:8600/console/ and Mailpit at
-http://127.0.0.1:8025/. Recipient training links use http://127.0.0.1:8001/.
+For the current `.105` runtime, use the
+[work Mac launcher and connection guide](../scripts/operator/mac-demo/README.md).
+It connects to `builder@192.168.1.105:2222` and forwards all three pages.
+Open the console at http://localhost:8000/console/ and Mailpit at
+http://localhost:8025/. Recipient training links use http://127.0.0.1:8001/.
+The older `8600`, `18000` and port-22 examples below describe past trials.
 Refresh to load the new bundle and click **Campaigns**. Keep the current password
 private; the user's instruction defers rotation until completed-build sign-off.
 
