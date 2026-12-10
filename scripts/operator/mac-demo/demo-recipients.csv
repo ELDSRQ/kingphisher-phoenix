@@ -1,0 +1,4 @@
+email,name,department
+work-demo-first@example.com,Erik,Work Mac demo
+work-demo-second@example.com,,Work Mac demo
+work-demo-rejected@unauthorized.example,Outside,Work Mac demo
