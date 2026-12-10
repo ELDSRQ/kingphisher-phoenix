@@ -74,9 +74,11 @@ test-fresh-migration:
 ## `make test` or CI: it needs a browser and a reachable, authenticated console.
 ## The separate test-console-smoke CI target below owns an isolated fixture.
 ## The canonical local console runs on .105 — reach it over an SSH tunnel first:
-##   ssh -N -o ControlMaster=no -o ControlPath=none \
-##       -L 18000:127.0.0.1:8000 -L 18001:127.0.0.1:8001 erikd@192.168.1.105
-## then: export OPERATOR_CONSOLE_URL=http://localhost:18000
+##   ssh -NT -p 2222 -o ForkAfterAuthentication=no \
+##       -o ControlMaster=no -o ControlPath=none \
+##       -L 127.0.0.1:8000:127.0.0.1:8000 \
+##       -L 127.0.0.1:8001:127.0.0.1:8001 builder@192.168.1.105
+## then: export OPERATOR_CONSOLE_URL=http://localhost:8000
 ## One-time browser install: npm --prefix apps/operator-ui run test:e2e:install
 test-e2e-console:
 	@[ -n "$$OPERATOR_CONSOLE_URL" ] || { echo "OPERATOR_CONSOLE_URL is required (e.g. http://localhost:18000 via the .105 tunnel)" >&2; exit 2; }

@@ -56,10 +56,17 @@ locked in.
 
 ## Run your first campaign
 
-Open http://127.0.0.1:8600/console/ and sign in. Click **Campaigns** in the left
+For the current `.105` deployment, use the
+[work Mac launcher](../scripts/operator/mac-demo/README.md), open
+http://localhost:8000/console/ and sign in. Click **Campaigns** in the left
 navigation. Complete the numbered panels on that page. The primary flow has no
 canary, test-account designation, manual freeze, launch lock, or individual
 recipient selection. The server records and rechecks your reviewed roster.
+
+The current `.105` configuration sends through Gmail; opening Mailpit does not
+redirect mail. For a demonstration with that configuration, follow the
+[work-Mac human trial](WORK-MAC-HUMAN-TRIAL.md) through preview, approval and
+Send cancellation without confirming Send.
 
 1. **Select domain:** choose your verified company domain in **Company domain**,
    then click **Select domain**. For the local trial, select `example.com`.
@@ -68,8 +75,9 @@ recipient selection. The server records and rechecks your reviewed roster.
    register, verify or authorize a domain.
 2. **Sign RoE:** choose an existing current record under **Saved signed
    authorization**, then **Use signed RoE**, or click **Sign RoE for selected
-   domain** and record the domain owner's authorization. Read the signed terms,
-   signer, dates and approved-domain notice in this panel. DNS verification alone
+   domain** and record the domain owner's authorization. When **3. Recipients**
+   opens, use **Back** to read the selected signed terms, signer, dates and
+   approved-domain notice, then **Continue to recipients**. DNS verification alone
    does not authorize sending. This campaign targets the selected domain only;
    all other domains in an uploaded roster are rejected.
 3. **Upload, review and confirm recipients:** click **Download CSV template**.
@@ -82,29 +90,29 @@ recipient selection. The server records and rechecks your reviewed roster.
    validated recipients** to accept the valid list. **Recipients confirmed**
    shows this upload only; past imports are not automatically added. The whole
    confirmed roster is included without a second individual-selection task.
-4. **Select an email from the library:** choose **Library email**, then **Use
+4. **Choose/edit email:** choose **Library email**, then **Use
    this email as a starting point**. The library supplies example wording for
    the fake campaign email you create next.
-5. **Create fake email for review:** edit **Email subject** and **Email body**,
+   Edit **Email subject** and **Email body**,
    then click **Create fake email for review**. Read **Email preview**. The
    `[recipient name]` in the body uses the uploaded name, or “colleague” when
    blank; the preview uses a sample name. `[training link]` becomes each
    recipient's training link. A full name is not required. Editing again creates
    a newly reviewable copy rather than changing an already approved email.
-6. **Approve:** enter **Campaign name**, review **From email** and **From display
-   name**. The collapsed **Delivery window and after-click training page** holds
-   the configured training hostname, lesson and delivery dates; expand it to
-   inspect or change them. Dates must fit the signed RoE. Click **Approve
+5. **Approve:** enter **Campaign name**, review **From email** and **From display
+   name**. Inspect the configured training hostname, lesson and delivery dates
+   in the visible **Delivery window and after-click training page** fieldset.
+   Dates must fit the signed RoE. Click **Approve
    campaign**, read the confirmation, then **Approve**. This single-operator
    deployment records your approval immediately. Deployments that enforce
    independent review still require their authorized reviewers.
-7. **Send:** under **Campaigns and results**, find the campaign by its name.
+6. **Send:** under **Campaigns and results**, find the campaign by its name.
    Click **Send**, read the confirmation, then **Send** in the dialog. The
    button disappears after successful queueing and status becomes scheduled
    or active. A queue acknowledgement is not confirmed mailbox delivery.
    A visible error leaves the action available for an explicit retry; requests
    are not automatically resubmitted.
-8. **Monitor:** click **Open dashboard** on that campaign. **Monitor recipients**
+7. **Monitor:** click **Open dashboard** on that campaign. **Monitor recipients**
    selects that campaign and shows delivery state, observed clicks, confirmed
    interaction, employee reports and training by masked recipient. Use **Refresh
    recipient results** for fresh data. **Replies** show per recipient when a

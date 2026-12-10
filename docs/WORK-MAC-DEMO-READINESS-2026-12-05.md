@@ -1,5 +1,9 @@
 # Work Mac demo preparation — December 5, 2026
 
+For the subsequent access fixes, independent reviews and current trial guide,
+read [the December10 wave record](WORK-MAC-WAVES-2026-12-10.md). The observations
+below retain their original December5 date and scope.
+
 The existing `.105` application is running release
 `3512a4129262425999e6baaaaf0cc6a0b5f866e6`. Its guided campaign interface is already
 merged and deployed. The controller's preserved `cf659d5` working draft is

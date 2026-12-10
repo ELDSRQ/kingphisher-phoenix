@@ -64,10 +64,10 @@ url="http://localhost:$operator_port/console/"
 inbox_url="http://localhost:$inbox_port/"
 echo 'Connecting to the existing application on 192.168.1.105...'
 echo "Connection diagnostics will remain in: $log_dir"
-/usr/bin/ssh -N -T -p 2222 \
+/usr/bin/ssh -F /dev/null -N -T -p 2222 \
   -o ExitOnForwardFailure=yes -o ConnectTimeout=10 \
   -o ServerAliveInterval=30 -o ServerAliveCountMax=3 \
-  -o ControlMaster=no -o ControlPath=none \
+  -o ControlMaster=no -o ControlPath=none -o ForkAfterAuthentication=no \
   -o StrictHostKeyChecking=yes -o HostKeyAlgorithms=ssh-ed25519 \
   -o "UserKnownHostsFile=$known_hosts" -o GlobalKnownHostsFile=/dev/null -o UpdateHostKeys=no \
   "${identity_args[@]}" \
@@ -81,7 +81,7 @@ deadline=$((SECONDS + 90))
 while (( SECONDS < deadline )); do
   if ! kill -0 "$ssh_pid" 2>/dev/null; then
     cat "$log_dir/ssh.log" >&2
-    echo 'SSH access failed. See README.md for enrolling this Mac’s public key.' >&2
+    echo 'SSH access failed. See README.md for enrolling the public key from this Mac.' >&2
     exit 1
   fi
   if /usr/bin/curl -fsS --connect-timeout 2 --max-time 4 "http://127.0.0.1:$operator_port/readyz" >/dev/null 2>&1 \

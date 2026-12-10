@@ -20,15 +20,32 @@ private; the user's instruction defers rotation until completed-build sign-off.
 Use a fresh campaign name, such as `Human simple-flow trial YYYY-MM-DD HHMM`.
 Do not send or modify an existing real campaign merely to test the software.
 
+The current `.105` runtime uses Gmail SMTP. Opening Mailpit does not redirect
+outbound mail; complete preview, approval and Send cancellation without
+confirming Send. For a full synthetic trial, temporarily routing the entire
+existing `.105` app to Mailpit while privately preserving and later restoring
+Gmail settings is recommended so trial messages can be captured. This affects
+every campaign's outbound routing and therefore requires the user's explicit
+scope choice. Alternatives are keeping Gmail for a no-send walkthrough, or
+creating a separate isolated Mailpit demo with additional services and a
+different address. No routing change is authorized by silence.
+
+Use the [current work-Mac human trial](WORK-MAC-HUMAN-TRIAL.md) for the exact
+seven wizard steps, manual accessibility checks and blank observation record.
+The existing lab RoE ends December 20, 2026 at 19:13:33 UTC; recheck validity
+and use actually authorized current terms after expiry.
+
 1. In **1. Select domain**, choose `example.com` in **Company domain**, then
    **Select domain**. Pass: **2. Sign RoE** appears for that exact domain.
 2. Choose the current `example.com` authorization in **Saved signed
-   authorization**, then **Use signed RoE**. Pass: approved domains, signer,
-   validity dates and **View signed terms** are visible. For the existing lab
+   authorization**, then **Use signed RoE**. When **3. Recipients** opens, use
+   **Back** to inspect the selected authorization's approved domains, signer,
+   validity dates and **View signed terms**, then **Continue to recipients**.
+   For the existing lab
    authorization, confirm the proposed send dates fall within its window.
    **Sign RoE for selected domain** is available when a new authorization is
    needed; sign only with actual domain-owner permission.
-3. Click **Download CSV template** in **3. Upload, review and confirm recipients**.
+3. Click **Download CSV template** in **3. Recipients**.
    Locate `recipient-roster-template.csv` in your browser's download list and
    Downloads folder (or the location you selected). Pass: its first row is
    `email,name,department`. Fill it with distinct synthetic addresses, for example:
@@ -48,23 +65,25 @@ Do not send or modify an existing real campaign merely to test the software.
 4. Click **Confirm validated recipients**. Pass: **3. Recipients confirmed**
    shows exactly the two valid rows from this upload; past imports and the
    rejected row are absent. No separate recipient selection is required.
-5. In **4. Select an email from the library**, choose an approved library example
-   and **Use this email as a starting point**. Edit subject/body in **5. Create
-   fake email for review**, using a unique subject to find this trial in Mailpit.
+5. In **4. Choose/edit email**, choose an approved **Library email**
+   and **Use this email as a starting point**. Edit **Email subject** and
+   **Email body**, using a unique subject to find this trial in Mailpit.
    Keep `[recipient name]` in the greeting to use each uploaded name (or
    “colleague” when blank), and `[training link]` for the recipient's link.
    Click **Create fake email for review**. Pass: **Email preview** contains the
    reviewed wording with a sample greeting, and there is no received message
    with that subject yet. If you edit again, approval stays disabled until you
    create an updated preview. A failed preview must not enable approval.
-6. In **6. Approve**, enter the unique **Campaign name** and inspect From address
-   and display name. Expand **Delivery window and after-click training page**;
+6. In **5. Approve**, enter the unique **Campaign name** and inspect From address
+   and display name. Inspect the **Delivery window and after-click training page** fieldset;
    verify training hostname `127.0.0.1`, an approved completion-required lesson,
    and a current delivery window inside the selected RoE. Click **Approve
    campaign**, review the confirmation, then **Approve**. Pass: the campaign
    appears as approved with **Send**; there are no canary, freeze or lock buttons.
 7. Click **Send**, then **Cancel** in its confirmation. Pass: no message appears
-   and Send is still available. Reopen **Send** and confirm **Send**. Pass: a
+   and Send is still available. **With current Gmail routing, stop here.**
+   Only after the operator has verified the selected Mailpit routing, reopen
+   **Send** and confirm **Send**. Pass: a
    queue acknowledgement names two recipients, Send disappears, and Mailpit
    eventually contains exactly one trial message for each authorized address.
    Search by the unique subject; verify the outsider receives nothing. Refresh
